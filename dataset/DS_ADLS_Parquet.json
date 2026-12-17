@@ -19,7 +19,7 @@
 			"location": {
 				"type": "AzureBlobFSLocation",
 				"folderPath": {
-					"value": "folderdataset().container",
+					"value": "@dataset().container",
 					"type": "Expression"
 				},
 				"fileSystem": {
