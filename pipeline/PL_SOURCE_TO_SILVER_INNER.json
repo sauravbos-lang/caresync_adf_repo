@@ -32,7 +32,7 @@
 				}
 			},
 			{
-				"name": "Set variable1",
+				"name": "Set start time",
 				"type": "SetVariable",
 				"dependsOn": [],
 				"policy": {
@@ -59,7 +59,7 @@
 						]
 					},
 					{
-						"activity": "Set variable1",
+						"activity": "Set start time",
 						"dependencyConditions": [
 							"Succeeded"
 						]
