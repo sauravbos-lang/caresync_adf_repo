@@ -106,7 +106,7 @@
 										"type": "Expression"
 									},
 									"adf_run_id": {
-										"value": "@pipeline().parameters.adf_run_id",
+										"value": "@pipeline().RunId",
 										"type": "Expression"
 									}
 								}
