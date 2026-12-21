@@ -71,7 +71,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "@insert into ctrl.audit_log(adf_run_id,table_id,stage,status,start_time) \nvalues('@{pipeline().parameters.adf_run_id}',@{item().table_id},'SOURCE_TO_SILVER','IN_PROGRESS',sysutcdatetime())",
+											"value": "@concat(\n    'INSERT INTO ctrl.audit_log\n    (adf_run_id, table_id, stage, status, start_time)\n    VALUES (''',\n    pipeline().RunId,\n    ''', ',\n    string(item().table_id),\n    ', ''SOURCE_TO_SILVER'', ''IN_PROGRESS'', SYSUTCDATETIME())'\n)",
 											"type": "Expression"
 										}
 									}
