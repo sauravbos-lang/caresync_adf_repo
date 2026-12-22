@@ -138,9 +138,9 @@
 							"typeProperties": {
 								"scripts": [
 									{
-										"type": "Query",
+										"type": "NonQuery",
 										"text": {
-											"value": "update ctrl.audit_log\nset status ='FAILED', end_time=SYSUTCDATETIME()\nwhere adf_run_id='@{pipeline().parameters.adf_run_id}' and table_id=@{item().table_id}",
+											"value": "UPDATE ctrl.audit_log\nSET status = 'FAILED',\n    end_time = SYSUTCDATETIME()\nWHERE adf_run_id = '@{pipeline().RunId}'\n  AND table_id = @{item().table_id}",
 											"type": "Expression"
 										}
 									}
