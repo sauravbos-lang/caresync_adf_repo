@@ -451,6 +451,30 @@
 											}
 										}
 									]
+								},
+								{
+									"name": "Check files written",
+									"type": "SetVariable",
+									"dependsOn": [
+										{
+											"activity": "ingest csv from source to landing",
+											"dependencyConditions": [
+												"Succeeded"
+											]
+										}
+									],
+									"policy": {
+										"secureOutput": false,
+										"secureInput": false
+									},
+									"userProperties": [],
+									"typeProperties": {
+										"variableName": "has_data",
+										"value": {
+											"value": "@greater(activity('ingest csv from source to landing').output.filesWritten, 0)",
+											"type": "Expression"
+										}
+									}
 								}
 							]
 						}
@@ -473,6 +497,17 @@
 				"type": "String"
 			},
 			"watermark_value": {
+				"type": "String"
+			},
+			"has_data": {
+				"type": "String",
+				"defaultValue": "true"
+			},
+			"records_written": {
+				"type": "String",
+				"defaultValue": "0"
+			},
+			"has_date": {
 				"type": "String"
 			}
 		},
