@@ -34,8 +34,6 @@
 			{
 				"name": "ingest all tables",
 				"type": "ForEach",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "READ Source Tables List",
@@ -73,7 +71,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "@concat(\n    'INSERT INTO ctrl.audit_log\n    (adf_run_id, table_id, stage, status, start_time)\n    VALUES (''',\n    pipeline().RunId,\n    ''', ',\n    string(item().table_id),\n    ', ''SOURCE_TO_SILVER'', ''IN_PROGRESS'', SYSUTCDATETIME())'\n)",
+											"value": "@concat(\n    'INSERT INTO ctrl.audit_log\n    (adf_run_id, table_id, stage, status, start_time)\n    VALUES (''',\n    pipeline().RunId,\n    ''', ',\n    string(item().table_id),\n    ', ''SILVER_TO_GOLD'', ''IN_PROGRESS'', SYSUTCDATETIME())'\n)",
 											"type": "Expression"
 										}
 									}
@@ -82,44 +80,11 @@
 							}
 						},
 						{
-							"name": "ingest from source to silver",
-							"type": "ExecutePipeline",
-							"dependsOn": [
-								{
-									"activity": "insert in progress status",
-									"dependencyConditions": [
-										"Succeeded"
-									]
-								}
-							],
-							"policy": {
-								"secureInput": false
-							},
-							"userProperties": [],
-							"typeProperties": {
-								"pipeline": {
-									"referenceName": "PL_SOURCE_TO_SILVER_INNER",
-									"type": "PipelineReference"
-								},
-								"waitOnCompletion": true,
-								"parameters": {
-									"table_id": {
-										"value": "@item().table_id",
-										"type": "Expression"
-									},
-									"adf_run_id": {
-										"value": "@pipeline().RunId",
-										"type": "Expression"
-									}
-								}
-							}
-						},
-						{
 							"name": "update failed status",
 							"type": "Script",
 							"dependsOn": [
 								{
-									"activity": "ingest from source to silver",
+									"activity": "Silver to Gold",
 									"dependencyConditions": [
 										"Failed"
 									]
@@ -148,6 +113,33 @@
 									}
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
+							}
+						},
+						{
+							"name": "Silver to Gold",
+							"type": "DatabricksNotebook",
+							"dependsOn": [
+								{
+									"activity": "insert in progress status",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"notebookPath": ""
+							},
+							"linkedServiceName": {
+								"referenceName": "LS_AzureDatabricks",
+								"type": "LinkedServiceReference"
 							}
 						}
 					]
